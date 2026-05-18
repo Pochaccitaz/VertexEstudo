@@ -1,0 +1,952 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sequência</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      font-family: 'Inter', sans-serif;
+    }
+
+    body{
+      background: #050816;
+      overflow-x: hidden;
+    }
+
+    .glass{
+      background: rgba(18,18,35,0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .gradient{
+      background: linear-gradient(135deg,#6d28d9,#312e81,#111827);
+    }
+
+    .card-hover{
+      transition: .25s;
+    }
+
+    .card-hover:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 10px 40px rgba(109,40,217,.22);
+    }
+
+    .hidden-section{
+      display: none;
+    }
+
+    .modal-bg{
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(8px);
+    }
+
+    ::-webkit-scrollbar{
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background: #6d28d9;
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen">
+
+<div class="flex min-h-screen">
+
+  <aside id="sidebar" class="fixed lg:static z-40 -left-full lg:left-0 top-0 h-full w-[280px] border-r border-white/5 bg-[#070b1b] p-6 flex flex-col justify-between transition-all duration-300">
+
+    <div>
+      <div class="flex items-center justify-between mb-10">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-violet-600 flex items-center justify-center text-2xl font-black">
+            S
+          </div>
+
+          <div>
+            <h1 class="font-bold text-2xl">Sequência</h1>
+            <p class="text-sm text-zinc-400">Study Platform</p>
+          </div>
+        </div>
+
+        <button id="closeMenu" class="lg:hidden text-2xl">✕</button>
+      </div>
+
+      <nav class="space-y-3">
+        <button data-page="inicio" class="nav-btn w-full h-14 rounded-2xl bg-violet-600 text-left px-5 font-semibold flex items-center gap-3">🏠 Início</button>
+        <button data-page="trilhas" class="nav-btn w-full h-14 rounded-2xl hover:bg-white/5 text-left px-5 font-medium flex items-center gap-3 transition">📚 Trilhas</button>
+        <button data-page="atividades" class="nav-btn w-full h-14 rounded-2xl hover:bg-white/5 text-left px-5 font-medium flex items-center gap-3 transition">📝 Atividades</button>
+        <button data-page="aulas" class="nav-btn w-full h-14 rounded-2xl hover:bg-white/5 text-left px-5 font-medium flex items-center gap-3 transition">🎥 Aulas</button>
+        <button data-page="comunidade" class="nav-btn w-full h-14 rounded-2xl hover:bg-white/5 text-left px-5 font-medium flex items-center gap-3 transition">👥 Comunidade</button>
+        <button data-page="ranking" class="nav-btn w-full h-14 rounded-2xl hover:bg-white/5 text-left px-5 font-medium flex items-center gap-3 transition">🏆 Ranking</button>
+        <button data-page="planner" class="nav-btn w-full h-14 rounded-2xl hover:bg-white/5 text-left px-5 font-medium flex items-center gap-3 transition">📅 Planner</button>
+      </nav>
+
+      <div class="mt-10 gradient rounded-3xl p-6">
+        <p class="text-sm text-violet-200 mb-1">Sequência atual 🔥</p>
+        <h2 class="text-5xl font-black"><span id="sideStreak">0</span></h2>
+        <p class="text-zinc-300 mt-1">dias seguidos</p>
+
+        <div id="weekDots" class="flex gap-2 mt-6"></div>
+      </div>
+    </div>
+
+    <div class="glass rounded-3xl p-5 mt-6">
+      <p class="text-sm text-zinc-400">Professor atual</p>
+
+      <div class="flex items-center gap-4 mt-4">
+      <img class="w-14 h-14 rounded-full user-avatar">
+        <div>
+          <h3 id="currentTeacher" class="font-bold">Prof. Rafael Costa</h3>
+          <p id="currentSubject" class="text-sm text-zinc-400">Matemática</p>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="flex-1 p-5 lg:p-8 lg:ml-0">
+
+    <header class="flex flex-col xl:flex-row gap-4 xl:items-center justify-between mb-8">
+
+      <div class="flex items-start gap-4">
+        <button id="openMenu" class="lg:hidden w-12 h-12 rounded-2xl bg-violet-600 text-2xl">☰</button>
+
+        <div>
+          <h1 id="pageTitle" class="text-3xl lg:text-4xl font-black">Bem-vinda de volta, Julie 👋</h1>
+          <p id="pageSubtitle" class="text-zinc-400 mt-2">Continue sua evolução nos estudos.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 flex-wrap">
+        <input id="searchInput" type="text" placeholder="Buscar conteúdos..." class="bg-[#101528] border border-white/5 h-14 w-full sm:w-[320px] rounded-2xl px-5 outline-none focus:border-violet-500">
+
+        <button id="resetBtn" class="h-14 px-5 rounded-2xl bg-red-500/15 text-red-300 hover:bg-red-500/25 transition">Resetar</button>
+
+        <button id="profileBtn" class="flex items-center gap-3 bg-[#101528] h-14 px-4 rounded-2xl border border-white/5 hover:border-violet-500 transition">
+          <img id="headerAvatar" src="https://i.pravatar.cc/100?img=32" class="w-10 h-10 rounded-xl border-2 border-violet-500 object-cover">
+          <span id="headerName" class="font-bold hidden sm:block">Julie</span>
+        </button>
+      </div>
+
+    </header>
+
+    <section id="inicio" class="page space-y-8">
+
+      <section class="gradient rounded-[32px] p-8 flex flex-col xl:flex-row justify-between gap-8 card-hover">
+        <div>
+          <p class="uppercase tracking-[4px] text-violet-200 text-sm">Seu progresso</p>
+
+          <h2 class="text-4xl lg:text-5xl font-black mt-4 leading-tight max-w-[650px]">
+            Aprender todos os dias te leva ao próximo nível.
+          </h2>
+
+          <div class="flex flex-wrap gap-5 mt-8">
+            <div class="bg-white/10 rounded-2xl px-6 py-4 min-w-[150px]">
+              <p class="text-zinc-300 text-sm">XP TOTAL</p>
+              <h3 class="text-3xl font-black mt-1"><span id="totalXp">0</span></h3>
+            </div>
+
+            <div class="bg-white/10 rounded-2xl px-6 py-4 min-w-[150px]">
+              <p class="text-zinc-300 text-sm">SEQUÊNCIA</p>
+              <h3 class="text-3xl font-black mt-1"><span id="mainStreak">0</span> dias</h3>
+            </div>
+
+            <div class="bg-white/10 rounded-2xl px-6 py-4 min-w-[150px]">
+              <p class="text-zinc-300 text-sm">ATIVIDADES</p>
+              <h3 class="text-3xl font-black mt-1"><span id="doneActivities">0</span>/<span id="totalActivities">0</span></h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-end justify-center relative">
+          <div class="w-[260px] h-[260px] rounded-full bg-violet-500/20 blur-3xl absolute"></div>
+          <div class="relative z-10 text-[170px] drop-shadow-2xl">🏔️</div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div class="xl:col-span-2 space-y-6">
+          <div class="glass rounded-[30px] p-7 card-hover">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-2xl font-bold">Trilhas de estudo</h2>
+              <button onclick="openPage('trilhas')" class="text-violet-400 font-semibold">Ver todas</button>
+            </div>
+
+            <div id="homeTrails" class="grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+          </div>
+
+          <div class="glass rounded-[30px] p-7 card-hover">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-2xl font-bold">Atividades recentes</h2>
+              <button onclick="openPage('atividades')" class="text-violet-400 font-semibold">Ver todas</button>
+            </div>
+
+            <div id="homeActivities" class="space-y-4"></div>
+          </div>
+
+          <div class="glass rounded-[30px] p-7 card-hover">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-2xl font-bold">Comunidade em destaque</h2>
+              <button onclick="openPage('comunidade')" class="text-violet-400 font-semibold">Ver posts</button>
+            </div>
+
+            <div id="homePosts" class="space-y-4"></div>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="glass rounded-[30px] p-7 card-hover">
+            <h2 class="text-2xl font-bold mb-5">Próxima atividade</h2>
+            <div id="nextActivity"></div>
+          </div>
+
+          <div class="glass rounded-[30px] p-7 card-hover">
+            <h2 class="text-2xl font-bold mb-5">Conquistas recentes</h2>
+            <div id="achievementsList" class="space-y-4"></div>
+          </div>
+
+          <div class="glass rounded-[30px] p-7 card-hover">
+            <h2 class="text-2xl font-bold mb-5">Ranking semanal</h2>
+            <div id="rankingShort" class="space-y-4"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="trilhas" class="page hidden-section">
+      <div class="glass rounded-[30px] p-7">
+        <h2 class="text-2xl font-bold mb-6">Todas as trilhas</h2>
+        <div id="allTrails" class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <section id="atividades" class="page hidden-section">
+      <div class="glass rounded-[30px] p-7">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <h2 class="text-2xl font-bold">Atividades</h2>
+          <select id="activityFilter" class="bg-[#101528] border border-white/5 h-12 rounded-2xl px-4 outline-none">
+            <option value="todas">Todas</option>
+            <option value="pendente">Pendentes</option>
+            <option value="andamento">Em andamento</option>
+            <option value="concluido">Concluídas</option>
+          </select>
+        </div>
+        <div id="allActivities" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <section id="aulas" class="page hidden-section">
+      <div class="glass rounded-[30px] p-7">
+        <h2 class="text-2xl font-bold mb-6">Videoaulas</h2>
+        <div id="classesList" class="grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <section id="comunidade" class="page hidden-section">
+      <div class="grid xl:grid-cols-3 gap-6">
+        <div class="xl:col-span-2 glass rounded-[30px] p-7">
+          <h2 class="text-2xl font-bold mb-6">Comunidade</h2>
+          <div id="postsList" class="space-y-5"></div>
+        </div>
+
+        <div class="glass rounded-[30px] p-7 h-fit">
+          <h2 class="text-2xl font-bold mb-5">Criar publicação</h2>
+          <input id="postTitle" placeholder="Título da dúvida" class="w-full h-12 rounded-2xl bg-[#101528] border border-white/5 px-4 outline-none focus:border-violet-500 mb-3">
+          <textarea id="postText" placeholder="Escreva sua dúvida, sugestão ou comentário..." class="w-full h-32 rounded-2xl bg-[#101528] border border-white/5 p-4 outline-none focus:border-violet-500 resize-none"></textarea>
+          <button id="createPost" class="w-full h-13 rounded-2xl bg-violet-600 py-4 mt-4 font-bold hover:bg-violet-500 transition">Publicar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ranking" class="page hidden-section">
+      <div class="glass rounded-[30px] p-7">
+        <h2 class="text-2xl font-bold mb-6">Ranking completo</h2>
+        <div id="rankingFull" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <section id="planner" class="page hidden-section">
+      <div class="grid xl:grid-cols-3 gap-6">
+        <div class="xl:col-span-2 glass rounded-[30px] p-7">
+          <h2 class="text-2xl font-bold mb-6">Planner de estudos</h2>
+          <div id="plannerList" class="space-y-4"></div>
+        </div>
+
+        <div class="glass rounded-[30px] p-7 h-fit">
+          <h2 class="text-2xl font-bold mb-5">Nova meta</h2>
+          <input id="goalTitle" placeholder="Ex: Revisar funções" class="w-full h-12 rounded-2xl bg-[#101528] border border-white/5 px-4 outline-none focus:border-violet-500 mb-3">
+          <input id="goalDate" type="date" class="w-full h-12 rounded-2xl bg-[#101528] border border-white/5 px-4 outline-none focus:border-violet-500 mb-3">
+          <button id="addGoal" class="w-full h-13 rounded-2xl bg-violet-600 py-4 font-bold hover:bg-violet-500 transition">Adicionar meta</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-bg p-4">
+  <div class="glass rounded-[32px] p-7 w-full max-w-[680px] relative">
+    <button id="closeModal" class="absolute right-6 top-5 text-2xl text-zinc-400 hover:text-white">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  const defaultData = {
+    user: {
+      name: 'Julie',
+      email: 'julie@email.com',
+      school: 'Escola Estadual Pelotas',
+      grade: '3º ano do Ensino Médio',
+      bio: 'Estudante focada em evoluir todos os dias.',
+      avatar: 'https://i.pravatar.cc/100?img=32',
+      xp: 4580,
+      streak: 17,
+      completedToday: false,
+      teacher: 'Prof. Rafael Costa',
+      subject: 'Matemática'
+    },
+    trails: [
+      { id: 1, name: 'Matemática', icon: '📐', level: 8, progress: 72, color: 'bg-violet-500' },
+      { id: 2, name: 'Física', icon: '⚛️', level: 5, progress: 45, color: 'bg-cyan-500' },
+      { id: 3, name: 'Química', icon: '🧪', level: 6, progress: 60, color: 'bg-emerald-500' },
+      { id: 4, name: 'História', icon: '🏛️', level: 3, progress: 30, color: 'bg-orange-500' },
+      { id: 5, name: 'Redação', icon: '✍️', level: 9, progress: 80, color: 'bg-pink-500' },
+      { id: 6, name: 'Biologia', icon: '🧬', level: 4, progress: 38, color: 'bg-green-500' },
+      { id: 7, name: 'Geografia', icon: '🌎', level: 4, progress: 41, color: 'bg-blue-500' },
+      { id: 8, name: 'Inglês', icon: '🗣️', level: 7, progress: 68, color: 'bg-purple-500' }
+    ],
+    activities: [
+      { id: 1, title: 'Teorema de Pitágoras — Lista de Exercícios', subject: 'Matemática', teacher: 'Prof. Rafael Costa', status: 'concluido', progress: 100, xp: 120, questions: ['Calcule a hipotenusa de um triângulo com catetos 3 e 4.', 'Explique quando usar o Teorema de Pitágoras.', 'Um triângulo tem hipotenusa 13 e cateto 5. Qual é o outro cateto?'] },
+      { id: 2, title: 'Funções do 1° grau — Exercícios', subject: 'Matemática', teacher: 'Prof. Rafael Costa', status: 'pendente', progress: 0, xp: 150, questions: ['Resolva f(x)=2x+3 para x=5.', 'Identifique coeficiente angular e linear.', 'Monte uma função a partir de uma situação do cotidiano.'] },
+      { id: 3, title: 'Leis de Newton — Atividade', subject: 'Física', teacher: 'Prof. Juliana Mendes', status: 'andamento', progress: 60, xp: 100, questions: ['Explique a 1ª Lei de Newton.', 'Dê um exemplo de ação e reação.', 'Calcule força usando F=m.a.'] },
+      { id: 4, title: 'Revolução Francesa — Questões', subject: 'História', teacher: 'Prof. Camila Torres', status: 'pendente', progress: 0, xp: 80, questions: ['Cite uma causa da Revolução Francesa.', 'O que foi o Terceiro Estado?', 'Explique o papel da burguesia.'] },
+      { id: 5, title: 'Ligações Químicas — Exercícios', subject: 'Química', teacher: 'Prof. Juliana Mendes', status: 'pendente', progress: 0, xp: 90, questions: ['Diferencie ligação iônica e covalente.', 'Dê um exemplo de ligação metálica.', 'Explique a formação do NaCl.'] }
+    ],
+    classes: [
+      { title: 'Teorema de Pitágoras do zero', subject: 'Matemática', time: '18 min', teacher: 'Prof. Rafael Costa' },
+      { title: 'Função afim sem complicação', subject: 'Matemática', time: '22 min', teacher: 'Prof. Rafael Costa' },
+      { title: 'Leis de Newton com exemplos', subject: 'Física', time: '25 min', teacher: 'Prof. Juliana Mendes' },
+      { title: 'Como começar uma redação ENEM', subject: 'Redação', time: '16 min', teacher: 'Prof. Ana Luiza' },
+      { title: 'Revolução Francesa resumida', subject: 'História', time: '20 min', teacher: 'Prof. Camila Torres' },
+      { title: 'Ligações químicas na prática', subject: 'Química', time: '19 min', teacher: 'Prof. Juliana Mendes' }
+    ],
+    achievements: [
+      { id: 1, title: 'Foco total', desc: 'Estude por 5 dias seguidos', xp: 50, unlocked: true },
+      { id: 2, title: 'Explorador', desc: 'Complete 5 trilhas diferentes', xp: 100, unlocked: true },
+      { id: 3, title: 'Ajudante', desc: 'Ajude 3 colegas na comunidade', xp: 75, unlocked: false },
+      { id: 4, title: 'Mestre da sequência', desc: 'Chegue a 30 dias seguidos', xp: 200, unlocked: false }
+    ],
+    posts: [
+      { id: 1, author: 'Pedro Henrique', subject: 'Matemática', title: 'Dúvida em geometria', text: 'Alguém pode me ajudar nessa questão de Pitágoras? Não entendi qual lado é a hipotenusa.', likes: 18, comments: 9 },
+      { id: 2, author: 'Mariana Silva', subject: 'Redação', title: 'Modelo de introdução', text: 'Compartilhei um modelo simples de introdução para redação estilo ENEM.', likes: 26, comments: 5 }
+    ],
+    goals: [
+      { id: 1, title: 'Revisar funções do 1° grau', date: '2026-05-24', done: false },
+      { id: 2, title: 'Fazer 10 questões de física', date: '2026-05-25', done: false }
+    ]
+  };
+
+  let data = JSON.parse(localStorage.getItem('sequenciaApp')) || defaultData;
+
+  const save = () => localStorage.setItem('sequenciaApp', JSON.stringify(data));
+
+  function $(id){
+    return document.getElementById(id);
+  }
+
+  function statusLabel(status){
+    if(status === 'concluido') return '<span class="text-green-400 font-bold">Concluído</span>';
+    if(status === 'andamento') return '<span class="text-yellow-400 font-bold">Em andamento</span>';
+    return '<span class="text-zinc-400 font-bold">Pendente</span>';
+  }
+
+  function renderStats(){
+    $('totalXp').textContent = data.user.xp;
+    $('mainStreak').textContent = data.user.streak;
+    $('sideStreak').textContent = data.user.streak;
+    $('currentTeacher').textContent = data.user.teacher;
+    $('currentSubject').textContent = data.user.subject;
+    $('headerName').textContent = data.user.name;
+const avatar = data.user.avatar || 'https://i.pravatar.cc/100?img=32';
+$('headerAvatar').src = avatar;
+document.querySelectorAll(".user-avatar").forEach(img => {
+  img.src = avatar;
+});
+
+    const done = data.activities.filter(a => a.status === 'concluido').length;
+    $('doneActivities').textContent = done;
+    $('totalActivities').textContent = data.activities.length;
+
+    $('weekDots').innerHTML = '';
+    for(let i = 0; i < 7; i++){
+      $('weekDots').innerHTML += `<div class="w-8 h-8 rounded-full ${i < Math.min(data.user.streak, 7) ? 'bg-violet-500' : 'bg-white/10'} flex items-center justify-center text-xs">${i < Math.min(data.user.streak, 7) ? '✓' : ''}</div>`;
+    }
+  }
+
+  function trailCard(t){
+    return `
+      <button onclick="openTrail(${t.id})" class="text-left bg-[#11182b] rounded-3xl p-5 card-hover">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-lg">${t.name}</h3>
+          <span class="text-3xl">${t.icon}</span>
+        </div>
+        <div class="w-full bg-white/5 h-3 rounded-full mt-5 overflow-hidden">
+          <div class="${t.color} h-full" style="width:${t.progress}%"></div>
+        </div>
+        <div class="flex justify-between mt-3 text-sm text-zinc-400">
+          <span>Nível ${t.level}</span>
+          <span>${t.progress}%</span>
+        </div>
+      </button>
+    `;
+  }
+
+  function activityCard(a, compact = false){
+    return `
+      <div class="bg-[#11182b] rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-bold text-lg">${a.title}</h3>
+          <p class="text-zinc-400 mt-1">${a.subject} • ${a.teacher}</p>
+          ${compact ? '' : `<div class="w-full bg-white/5 h-2 rounded-full mt-4 overflow-hidden"><div class="bg-violet-500 h-full" style="width:${a.progress}%"></div></div>`}
+        </div>
+        <div class="flex md:flex-col gap-3 md:items-end">
+          <div>${statusLabel(a.status)}<p class="text-zinc-400 text-sm text-right">${a.progress}% • +${a.xp} XP</p></div>
+          <button onclick="openActivity(${a.id})" class="px-5 py-3 rounded-2xl bg-violet-600 hover:bg-violet-500 font-bold transition">Abrir</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderHome(){
+    $('homeTrails').innerHTML = data.trails.slice(0,3).map(trailCard).join('');
+    $('homeActivities').innerHTML = data.activities.slice(0,4).map(a => activityCard(a, true)).join('');
+
+    const next = data.activities.find(a => a.status !== 'concluido');
+    $('nextActivity').innerHTML = next ? `
+      <div class="bg-[#11182b] rounded-3xl p-6">
+        <h3 class="font-bold text-xl">${next.title}</h3>
+        <p class="text-zinc-400 mt-2">${next.subject} • ${next.teacher}</p>
+        <button onclick="openActivity(${next.id})" class="w-full h-14 rounded-2xl bg-violet-600 font-bold mt-6 hover:bg-violet-500 transition">Continuar atividade</button>
+      </div>
+    ` : `
+      <div class="bg-[#11182b] rounded-3xl p-6 text-center">
+        <div class="text-5xl mb-3">🎉</div>
+        <h3 class="font-bold text-xl">Tudo concluído!</h3>
+        <p class="text-zinc-400 mt-2">Você terminou todas as atividades.</p>
+      </div>
+    `;
+
+    $('homePosts').innerHTML = data.posts.slice(0,1).map(postCard).join('');
+  }
+
+  function renderTrails(){
+    $('allTrails').innerHTML = data.trails.map(trailCard).join('');
+  }
+
+  function renderActivities(){
+    const filter = $('activityFilter').value;
+    const search = $('searchInput').value.toLowerCase();
+
+    let list = data.activities.filter(a => filter === 'todas' || a.status === filter);
+    list = list.filter(a => a.title.toLowerCase().includes(search) || a.subject.toLowerCase().includes(search) || a.teacher.toLowerCase().includes(search));
+
+    $('allActivities').innerHTML = list.length ? list.map(a => activityCard(a)).join('') : '<p class="text-zinc-400">Nenhuma atividade encontrada.</p>';
+  }
+
+  function renderClasses(){
+    const search = $('searchInput').value.toLowerCase();
+    const list = data.classes.filter(c => c.title.toLowerCase().includes(search) || c.subject.toLowerCase().includes(search));
+
+    $('classesList').innerHTML = list.map(c => `
+      <button onclick="watchClass('${c.title}')" class="text-left bg-[#11182b] rounded-3xl overflow-hidden card-hover">
+        <div class="h-36 bg-gradient-to-br from-violet-700 to-indigo-950 flex items-center justify-center text-6xl">▶️</div>
+        <div class="p-5">
+          <h3 class="font-bold text-lg">${c.title}</h3>
+          <p class="text-zinc-400 mt-2">${c.subject} • ${c.time}</p>
+          <p class="text-zinc-500 text-sm mt-1">${c.teacher}</p>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  function postCard(p){
+    const avatarSrc = p.author === data.user.name
+      ? (data.user.avatar || `https://i.pravatar.cc/100?u=${encodeURIComponent(p.author)}`)
+      : `https://i.pravatar.cc/100?u=${encodeURIComponent(p.author)}`;
+
+    return `
+      <div class="bg-[#11182b] rounded-3xl p-6">
+        <div class="flex items-center gap-4">
+          <img src="${avatarSrc}" class="w-14 h-14 rounded-full">
+          <div>
+            <h3 class="font-bold">${p.author}</h3>
+            <p class="text-zinc-400 text-sm">${p.subject}</p>
+          </div>
+        </div>
+        <h3 class="font-bold text-xl mt-5">${p.title}</h3>
+        <p class="text-zinc-300 mt-3 leading-relaxed">${p.text}</p>
+        <div class="flex gap-6 mt-5 text-zinc-400">
+          <button onclick="likePost(${p.id})">❤️ ${p.likes}</button>
+          <button onclick="commentPost(${p.id})">💬 ${p.comments}</button>
+          <button onclick="savePost()">📌 Salvar</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPosts(){
+    $('postsList').innerHTML = data.posts.map(postCard).join('');
+  }
+
+  function renderAchievements(){
+    $('achievementsList').innerHTML = data.achievements.slice(0,3).map(a => `
+      <div class="bg-[#11182b] rounded-2xl p-4 flex items-center justify-between ${a.unlocked ? '' : 'opacity-45'}">
+        <div>
+          <h3 class="font-bold">${a.unlocked ? '🏅' : '🔒'} ${a.title}</h3>
+          <p class="text-zinc-400 text-sm">${a.desc}</p>
+        </div>
+        <span class="text-green-400 font-bold">+${a.xp} XP</span>
+      </div>
+    `).join('');
+  }
+
+  function renderRanking(){
+    const ranking = [
+      { name: 'Mariana Silva', xp: 6450, img: 22 },
+      { name: data.user.name, xp: data.user.xp, img: 32 },
+      { name: 'João Pedro', xp: 3980, img: 18 },
+      { name: 'Ana Beatriz', xp: 3560, img: 44 },
+      { name: 'Pedro Henrique', xp: 2800, img: 15 }
+    ].sort((a,b) => b.xp - a.xp);
+
+    const html = ranking.map((r, i) => `
+      <div class="bg-[#11182b] rounded-2xl p-4 flex items-center justify-between ${r.name === data.user.name ? 'border border-violet-500' : ''}">
+        <div class="flex items-center gap-3">
+          <span class="${i === 0 ? 'text-yellow-400' : i === 1 ? 'text-zinc-300' : i === 2 ? 'text-orange-400' : 'text-zinc-500'} font-black text-xl w-6">${i+1}</span>
+          <img src="${r.name === data.user.name ? (data.user.avatar || `https://i.pravatar.cc/100?img=${r.img}`) : `https://i.pravatar.cc/100?img=${r.img}`}" class="w-12 h-12 rounded-full">
+          <div>
+            <h3 class="font-bold">${r.name}</h3>
+            <p class="text-zinc-400 text-sm">${r.xp} XP</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    $('rankingShort').innerHTML = html;
+    $('rankingFull').innerHTML = html;
+  }
+
+  function renderPlanner(){
+    $('plannerList').innerHTML = data.goals.length ? data.goals.map(g => `
+      <div class="bg-[#11182b] rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 ${g.done ? 'opacity-50' : ''}">
+        <div>
+          <h3 class="font-bold text-lg ${g.done ? 'line-through' : ''}">${g.title}</h3>
+          <p class="text-zinc-400 mt-1">Prazo: ${g.date}</p>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="toggleGoal(${g.id})" class="px-5 py-3 rounded-2xl bg-violet-600 hover:bg-violet-500 font-bold transition">${g.done ? 'Reabrir' : 'Concluir'}</button>
+          <button onclick="deleteGoal(${g.id})" class="px-5 py-3 rounded-2xl bg-red-500/20 text-red-300 hover:bg-red-500/30 font-bold transition">Excluir</button>
+        </div>
+      </div>
+    `).join('') : '<p class="text-zinc-400">Nenhuma meta criada.</p>';
+  }
+
+  function renderAll(){
+    renderStats();
+    renderHome();
+    renderTrails();
+    renderActivities();
+    renderClasses();
+    renderPosts();
+    renderAchievements();
+    renderRanking();
+    renderPlanner();
+  }
+
+  function openPage(page){
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden-section'));
+    $(page).classList.remove('hidden-section');
+
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.remove('bg-violet-600', 'font-semibold');
+      b.classList.add('hover:bg-white/5');
+    });
+
+    document.querySelectorAll(`[data-page="${page}"]`).forEach(b => {
+      b.classList.add('bg-violet-600', 'font-semibold');
+      b.classList.remove('hover:bg-white/5');
+    });
+
+    const titles = {
+      inicio: ['Bem-vinda de volta, Julie 👋', 'Continue sua evolução nos estudos.'],
+      trilhas: ['Trilhas de estudo', 'Escolha uma área e acompanhe seu progresso.'],
+      atividades: ['Atividades', 'Resolva tarefas enviadas pelos professores.'],
+      aulas: ['Videoaulas', 'Assista conteúdos rápidos para revisar.'],
+      comunidade: ['Comunidade', 'Tire dúvidas e ajude outros alunos.'],
+      ranking: ['Ranking', 'Veja sua posição semanal.'],
+      planner: ['Planner', 'Organize suas metas e prazos.']
+    };
+
+    $('pageTitle').textContent = titles[page][0];
+    $('pageSubtitle').textContent = titles[page][1];
+
+    $('sidebar').classList.add('-left-full');
+  }
+
+  function openModal(html){
+    $('modalContent').innerHTML = html;
+    $('modal').classList.remove('hidden');
+    $('modal').classList.add('flex');
+  }
+
+  function closeModal(){
+    $('modal').classList.add('hidden');
+    $('modal').classList.remove('flex');
+  }
+
+  function openActivity(id){
+    const a = data.activities.find(item => item.id === id);
+    openModal(`
+      <h2 class="text-3xl font-black mb-2">${a.title}</h2>
+      <p class="text-zinc-400 mb-6">${a.subject} • ${a.teacher}</p>
+      <div class="space-y-4 mb-6">
+        ${a.questions.map((q,i) => `
+          <label class="block bg-[#11182b] rounded-2xl p-4">
+            <p class="font-bold mb-3">${i+1}. ${q}</p>
+            <textarea class="answer w-full h-20 rounded-xl bg-[#0b1020] border border-white/5 p-3 outline-none focus:border-violet-500 resize-none" placeholder="Digite sua resposta..."></textarea>
+          </label>
+        `).join('')}
+      </div>
+      <button onclick="finishActivity(${a.id})" class="w-full h-14 rounded-2xl bg-violet-600 hover:bg-violet-500 font-bold transition">Entregar atividade</button>
+    `);
+  }
+
+  function finishActivity(id){
+    const answers = document.querySelectorAll('.answer');
+    let filled = true;
+    answers.forEach(a => {
+      if(!a.value.trim()) filled = false;
+    });
+
+    if(!filled){
+      alert('Responda todas as questões antes de entregar.');
+      return;
+    }
+
+    const activity = data.activities.find(a => a.id === id);
+
+    if(activity.status !== 'concluido'){
+      activity.status = 'concluido';
+      activity.progress = 100;
+      data.user.xp += activity.xp;
+
+      if(!data.user.completedToday){
+        data.user.streak += 1;
+        data.user.completedToday = true;
+      }
+
+      const trail = data.trails.find(t => t.name === activity.subject);
+      if(trail){
+        trail.progress = Math.min(100, trail.progress + 8);
+        if(trail.progress >= 100){
+          trail.level += 1;
+          trail.progress = 0;
+        }
+      }
+
+      if(data.user.streak >= 30){
+        const ach = data.achievements.find(a => a.title === 'Mestre da sequência');
+        if(ach) ach.unlocked = true;
+      }
+    }
+
+    save();
+    renderAll();
+    closeModal();
+    alert('Atividade entregue! Você ganhou XP e aumentou seu progresso.');
+  }
+
+  function openTrail(id){
+    const t = data.trails.find(item => item.id === id);
+    const related = data.activities.filter(a => a.subject === t.name);
+
+    openModal(`
+      <div class="text-center">
+        <div class="text-7xl mb-4">${t.icon}</div>
+        <h2 class="text-3xl font-black">${t.name}</h2>
+        <p class="text-zinc-400 mt-2">Nível ${t.level} • ${t.progress}% completo</p>
+        <div class="w-full bg-white/5 h-4 rounded-full mt-6 overflow-hidden">
+          <div class="${t.color} h-full" style="width:${t.progress}%"></div>
+        </div>
+      </div>
+      <h3 class="font-bold text-xl mt-8 mb-4">Atividades dessa trilha</h3>
+      <div class="space-y-3">
+        ${related.length ? related.map(a => `
+          <button onclick="openActivity(${a.id})" class="w-full bg-[#11182b] rounded-2xl p-4 text-left hover:bg-violet-600/20 transition">
+            <strong>${a.title}</strong>
+            <p class="text-zinc-400 text-sm mt-1">${a.progress}% • ${a.status}</p>
+          </button>
+        `).join('') : '<p class="text-zinc-400">Nenhuma atividade nessa trilha ainda.</p>'}
+      </div>
+    `);
+  }
+
+  function watchClass(title){
+    data.user.xp += 25;
+    save();
+    renderAll();
+
+    openModal(`
+      <div class="text-center">
+        <div class="h-60 bg-gradient-to-br from-violet-700 to-indigo-950 rounded-3xl flex items-center justify-center text-8xl mb-6">▶️</div>
+        <h2 class="text-3xl font-black">${title}</h2>
+        <p class="text-zinc-400 mt-3">Videoaula assistida. Você ganhou +25 XP.</p>
+      </div>
+    `);
+  }
+
+  function likePost(id){
+    const p = data.posts.find(post => post.id === id);
+    p.likes += 1;
+    save();
+    renderAll();
+  }
+
+  function commentPost(id){
+    const text = prompt('Digite seu comentário:');
+    if(text){
+      const p = data.posts.find(post => post.id === id);
+      p.comments += 1;
+      data.user.xp += 10;
+      save();
+      renderAll();
+      alert('Comentário enviado! +10 XP por ajudar na comunidade.');
+    }
+  }
+
+  function savePost(){
+    alert('Post salvo na sua biblioteca.');
+  }
+
+  function toggleGoal(id){
+    const g = data.goals.find(goal => goal.id === id);
+    g.done = !g.done;
+    if(g.done) data.user.xp += 20;
+    save();
+    renderAll();
+  }
+
+  function deleteGoal(id){
+    data.goals = data.goals.filter(goal => goal.id !== id);
+    save();
+    renderAll();
+  }
+
+  $('createPost').addEventListener('click', () => {
+    const title = $('postTitle').value.trim();
+    const text = $('postText').value.trim();
+
+    if(!title || !text){
+      alert('Preencha o título e o texto da publicação.');
+      return;
+    }
+
+    data.posts.unshift({
+      id: Date.now(),
+      author: data.user.name,
+      subject: 'Geral',
+      title,
+      text,
+      likes: 0,
+      comments: 0
+    });
+
+    data.user.xp += 15;
+    $('postTitle').value = '';
+    $('postText').value = '';
+    save();
+    renderAll();
+    alert('Publicação criada! +15 XP.');
+  });
+
+  $('addGoal').addEventListener('click', () => {
+    const title = $('goalTitle').value.trim();
+    const date = $('goalDate').value;
+
+    if(!title || !date){
+      alert('Preencha o título e a data da meta.');
+      return;
+    }
+
+    data.goals.push({
+      id: Date.now(),
+      title,
+      date,
+      done: false
+    });
+
+    $('goalTitle').value = '';
+    $('goalDate').value = '';
+    save();
+    renderAll();
+  });
+
+  $('activityFilter').addEventListener('change', renderActivities);
+
+  $('searchInput').addEventListener('input', () => {
+    renderActivities();
+    renderClasses();
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    if(confirm('Tem certeza que deseja resetar todos os dados salvos?')){
+      localStorage.removeItem('sequenciaApp');
+      data = JSON.parse(JSON.stringify(defaultData));
+      save();
+      renderAll();
+      openPage('inicio');
+    }
+  });
+
+  $('profileBtn').addEventListener('click', () => {
+    openModal(`
+      <h2 class="text-3xl font-black mb-6">Editar perfil</h2>
+
+      <div class="flex flex-col sm:flex-row items-center gap-5 mb-6 bg-[#11182b] rounded-3xl p-5">
+        <img id="profilePreview" src="${data.user.avatar || 'https://i.pravatar.cc/100?img=32'}" class="w-24 h-24 rounded-3xl border-2 border-violet-500 object-cover">
+
+        <div class="flex-1 w-full">
+          <h3 class="text-2xl font-bold">${data.user.name}</h3>
+          <p class="text-zinc-400">${data.user.xp} XP • ${data.user.streak} dias de sequência</p>
+          <label class="inline-block mt-4 cursor-pointer px-5 py-3 rounded-2xl bg-violet-600 hover:bg-violet-500 font-bold transition">
+            Trocar foto
+            <input id="avatarInput" type="file" accept="image/*" class="hidden" onchange="previewAvatar(event)">
+          </label>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block mb-2 text-zinc-400">Nome</label>
+          <input id="editName" value="${data.user.name}" class="w-full h-12 rounded-2xl bg-[#101528] border border-white/5 px-4 outline-none focus:border-violet-500">
+        </div>
+
+        <div>
+          <label class="block mb-2 text-zinc-400">E-mail</label>
+          <input id="editEmail" value="${data.user.email || ''}" class="w-full h-12 rounded-2xl bg-[#101528] border border-white/5 px-4 outline-none focus:border-violet-500">
+        </div>
+
+        <div>
+          <label class="block mb-2 text-zinc-400">Escola</label>
+          <input id="editSchool" value="${data.user.school || ''}" class="w-full h-12 rounded-2xl bg-[#101528] border border-white/5 px-4 outline-none focus:border-violet-500">
+        </div>
+
+        <div>
+          <label class="block mb-2 text-zinc-400">Série/Turma</label>
+          <input id="editGrade" value="${data.user.grade || ''}" class="w-full h-12 rounded-2xl bg-[#101528] border border-white/5 px-4 outline-none focus:border-violet-500">
+        </div>
+      </div>
+
+      <label class="block mt-4 mb-2 text-zinc-400">Bio</label>
+      <textarea id="editBio" class="w-full h-24 rounded-2xl bg-[#101528] border border-white/5 p-4 outline-none focus:border-violet-500 resize-none">${data.user.bio || ''}</textarea>
+
+      <div class="grid sm:grid-cols-2 gap-4 mt-6">
+        <button onclick="saveProfile()" class="w-full h-14 rounded-2xl bg-violet-600 hover:bg-violet-500 font-bold transition">Salvar alterações</button>
+        <button onclick="resetAvatar()" class="w-full h-14 rounded-2xl bg-white/10 hover:bg-white/15 font-bold transition">Remover foto</button>
+      </div>
+    `);
+  });
+
+  function previewAvatar(event){
+    const file = event.target.files[0];
+    if(!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      data.user.avatarTemp = reader.result;
+      $('profilePreview').src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveProfile(){
+    const name = $('editName').value.trim();
+    const email = $('editEmail').value.trim();
+    const school = $('editSchool').value.trim();
+    const grade = $('editGrade').value.trim();
+    const bio = $('editBio').value.trim();
+
+    if(!name){
+      alert('O nome não pode ficar vazio.');
+      return;
+    }
+
+    data.user.name = name;
+    data.user.email = email;
+    data.user.school = school;
+    data.user.grade = grade;
+    data.user.bio = bio;
+
+    if(data.user.avatarTemp){
+      data.user.avatar = data.user.avatarTemp;
+      delete data.user.avatarTemp;
+    }
+
+    save();
+    renderAll();
+    closeModal();
+    alert('Perfil atualizado com sucesso!');
+  }
+
+  function resetAvatar(){
+    data.user.avatar = 'https://i.pravatar.cc/100?img=32';
+    data.user.avatarTemp = '';
+    if($('profilePreview')) $('profilePreview').src = data.user.avatar;
+    save();
+    renderAll();
+  }
+
+  $('openMenu').addEventListener('click', () => $('sidebar').classList.remove('-left-full'));
+  $('closeMenu').addEventListener('click', () => $('sidebar').classList.add('-left-full'));
+  $('closeModal').addEventListener('click', closeModal);
+  $('modal').addEventListener('click', e => {
+    if(e.target.id === 'modal') closeModal();
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => openPage(btn.dataset.page));
+  });
+
+  window.openPage = openPage;
+  window.openActivity = openActivity;
+  window.finishActivity = finishActivity;
+  window.openTrail = openTrail;
+  window.watchClass = watchClass;
+  window.likePost = likePost;
+  window.commentPost = commentPost;
+  window.savePost = savePost;
+  window.toggleGoal = toggleGoal;
+  window.deleteGoal = deleteGoal;
+  window.previewAvatar = previewAvatar;
+  window.saveProfile = saveProfile;
+  window.resetAvatar = resetAvatar;
+
+  renderAll();
+
+
+</script>
+
+
+</body>
+</html>
+
